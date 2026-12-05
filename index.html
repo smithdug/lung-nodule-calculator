@@ -160,7 +160,7 @@ footer{font-size:13px;color:var(--mute);padding:0 max(4vw,16px) 32px;max-width:1
       <label>FDG-PET uptake<select id="pet"><option value="">PET not done</option><option value="none">No uptake</option><option value="faint">Faint (&le; blood pool)</option><option value="moderate">Moderate (&gt; blood pool)</option><option value="intense">Intense</option></select></label>
     </div>
   </fieldset>
-  <p><button type="button" class="btn" id="reset">Clear all</button></p>
+  <p><button type="button" class="btn" id="clearAll">Clear all</button></p>
 </form>
 <section id="results" aria-live="polite"><h2>Results</h2><div id="out"><p class="na">Enter findings to see results.</p></div></section>
 </div>
@@ -1050,7 +1050,7 @@ $('rBase').addEventListener('click',()=>{round='baseline';update();});
 $('rFu').addEventListener('click',()=>{round='followup';update();});
 $('form').addEventListener('input',update); $('form').addEventListener('change',update);
 $('form').addEventListener('submit',e=>e.preventDefault());
-$('reset').addEventListener('click',()=>{ $('form').reset(); setting='screening'; round='baseline'; try{localStorage.removeItem('noduleCalc')}catch(e){} update(); });
+$('clearAll').addEventListener('click',()=>{ $('form').reset(); setting='screening'; round='baseline'; try{localStorage.removeItem('noduleCalc')}catch(e){} update(); });
 load(); update(); route();
 }
 </script>
