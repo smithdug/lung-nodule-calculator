@@ -169,7 +169,7 @@ const OPT={sign:[['within','Within'],['adj','Adjacent'],['far','Nearby or far']]
  samp:[['no','Not yet'],['yes','Add details']],
  forc:[['none','Not taken'],['lt10','Under 10'],['f10','10 to 29'],['f30','30 or more'],['unk','Taken, area not known']],
  rose:[['no','Not used'],['yes','Used']]};
-const START={sign:'within',density:'solid',term:'pass',lobe:'RUL',ultra:'no',view:'unk',samp:'no',forc:'unk',rose:'no'};
+const START={sign:'within',density:'solid',term:'pass',lobe:'RUL',ultra:'yes',view:'unk',samp:'no',forc:'unk',rose:'no'};
 const $$=id=>document.getElementById(id);
 for(const k in OPT){const d=document.createElement('div');d.className='seg';
  d.innerHTML=OPT[k].map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}" ${START[k]===v?'checked':''}><span>${t}</span></label>`).join('');
