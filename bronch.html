@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bronchoscopy Yield Calculator</title>
+
+<style>
+/* inputs left, estimate right; stacked on phones with the estimate pinned on top */
+:root{--bg:#f3f6f7;--card:#ffffff;--ink:#13232b;--mute:#52666f;--line:#d5dfe3;--accent:#0f6674;--on:#ffffff;--up:#257de0;--down:#d95f1c;--warnbg:#fff3d6;--warnink:#6a4600;
+--font:"IBM Plex Sans",system-ui,sans-serif;--num:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181c;--card:#182329;--ink:#e6eef1;--mute:#9db1ba;--line:#2e3f47;--accent:#5cc3d1;--on:#0b1417;--up:#4d97ee;--down:#e6743c;--warnbg:#3a2e10;--warnink:#f2d58c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10181c;--card:#182329;--ink:#e6eef1;--mute:#9db1ba;--line:#2e3f47;--accent:#5cc3d1;--on:#0b1417;--up:#4d97ee;--down:#e6743c;--warnbg:#3a2e10;--warnink:#f2d58c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px;text-wrap:balance}h2{font-size:17px;margin:0 0 10px}
+p{margin:0 0 10px;max-width:68ch}.mute{color:var(--mute)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.stack{display:grid;gap:16px;min-width:0}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}fieldset:last-child{margin-bottom:0}
+legend,.lab{font-weight:600;font-size:14px;margin-bottom:6px;padding:0;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer;font-size:14px}
+.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.seg input:focus-visible+span,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:12px;align-items:center}
+input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+input[type=number]{width:76px;font:600 16px var(--font);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 4px}
+.stage{border:1px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--mute)}
+.stage span{display:block;font-size:12px;line-height:1.3}.stage b{display:block;font:700 28px/1.2 var(--num);font-variant-numeric:tabular-nums}
+.stage.on{border:2px solid var(--accent);padding:7px 9px;color:var(--ink)}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+h3.first{border:0;padding:0}
+.check{display:flex;gap:8px;align-items:center;margin-right:16px;cursor:pointer}.check input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+[hidden]{display:none!important}
+.scale{position:relative;height:14px;background:var(--line);border-radius:7px;margin:16px 0 4px}
+.band{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.35;border-radius:7px}
+.dot{position:absolute;top:-3px;width:6px;height:20px;margin-left:-3px;background:var(--accent);border-radius:3px;box-shadow:0 0 0 2px var(--card)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.warn{background:var(--warnbg);color:var(--warnink);border-radius:6px;padding:8px 12px;font-size:13px;margin-top:10px}
+.factor{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 52px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.track{position:relative;height:12px}.track:before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mute)}
+.bar{position:absolute;top:1px;height:10px}
+.bar.up{left:50%;background:var(--up);border-radius:0 4px 4px 0}.bar.down{right:50%;background:var(--down);border-radius:4px 0 0 4px}
+.val{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left}th{font-weight:600}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:12px}
+@media (min-width:721px) and (min-height:760px){.results{position:sticky;top:12px}}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.results{order:-1;display:contents}.resultcard{order:-2;position:sticky;top:0;z-index:2;padding:12px 16px}.factors{order:2}.scale,.ticks{display:none}.stage b{font-size:24px}.stage{padding:5px 7px}.stage.on{padding:4px 6px}.stage span{font-size:11px}.resultcard .base{display:none}}
+</style></head><body><main>
+<h1>Bronchoscopy yield calculator</h1>
+<p class="mute">Estimated likelihood of a diagnostic peripheral bronchoscopy, at three points in the case, from logistic models of this service's audit data. Exploratory and not externally validated, so do not use it on its own to decide whether to proceed.</p>
+<div class="grid">
+<form class="card" id="f" onsubmit="return false">
+ <h3 class="first">1. Before the procedure</h3>
+ <fieldset><legend><label for="size">Lesion size (mm)</label></legend><div class="row"><input type="range" id="slide" min="5" max="100" value="25" aria-label="Lesion size slider"><input type="number" id="size" min="3" max="100" value="25" inputmode="decimal"></div></fieldset>
+ <fieldset id="density"><legend>Lesion density</legend></fieldset>
+ <fieldset id="sign"><legend>Airway sign on CT</legend></fieldset>
+ <fieldset><div id="term"><span class="lab">Airway course relative to lesion</span></div><p class="small mute" style="margin:8px 0 0">The odds rise when the airway is within the lesion and also ends there, and fall when it is nearby or far.</p></fieldset>
+ <fieldset id="lobe"><legend>Lobe</legend></fieldset>
+ <fieldset><legend><label for="gen">Airway generation reaching lesion</label></legend><div class="row"><input type="range" id="gen" min="1" max="10" value="4"><output id="genout" for="gen"><b>4</b></output></div></fieldset>
+ <fieldset id="ultra"><legend>Bronchoscope outer diameter</legend></fieldset>
+ <h3>2. Radial EBUS</h3>
+ <fieldset id="view"><legend>View obtained</legend></fieldset>
+ <h3>3. Sampling</h3>
+ <p class="small mute" id="locked">Choose a radial EBUS view to add sampling details.</p>
+ <div id="sampling">
+  <fieldset id="samp"><legend>Sampling details</legend></fieldset>
+  <div id="detail">
+   <fieldset id="forc"><legend>Forceps biopsy: total tissue area (mm²)</legend></fieldset>
+   <fieldset><legend>Other tools used</legend><div class="row" style="flex-wrap:wrap"><label class="check"><input type="checkbox" id="brush" checked>Brush</label><label class="check"><input type="checkbox" id="needle">Needle aspirate</label></div></fieldset>
+   <fieldset id="rose"><legend>Rapid on-site cytology (ROSE)</legend></fieldset>
+   <p class="small mute" id="rosenote"></p>
+  </div>
+ </div>
+</form>
+<div class="stack results">
+ <section class="card resultcard" aria-live="polite">
+  <div class="lab" id="which"></div>
+  <div class="stages" id="stages"></div>
+  <div id="ci" class="mute small"></div>
+  <div class="scale" aria-hidden="true"><div class="band" id="band"></div><div class="dot" id="dot"></div></div>
+  <div class="ticks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+  <p class="base small mute" id="base" style="margin:8px 0 0"></p>
+  <div id="warn"></div>
+ </section>
+ <section class="card factors"><h2>What moves this estimate</h2>
+  <p class="small mute" id="refnote"></p><div id="factors"></div>
+  <p class="small mute" style="margin-top:10px">Odds multiplier for each choice against the reference case. Bars to the right raise the odds, bars to the left lower them. These are associations: changing the scope or a tool here does not show what changing it in a patient would do.</p>
+ </section>
+</div></div>
+
+<section class="card" style="margin-top:16px">
+<h2>How far to trust it</h2>
+<div class="scroll"><table id="perf"></table></div>
+<p class="small mute" style="margin-top:10px">AUC is the chance a model ranks a diagnostic case above a non-diagnostic one (0.5 is a coin toss, 1.0 is perfect). Brier score is the average squared error (lower is better). Cross-validation refits each stage with a ridge penalty and tests it on cases held out. It does not allow for the way factors were chosen from the same data, so real performance is likely lower.</p>
+<div class="scroll"><table id="cal"></table></div>
+<h2 style="margin-top:20px">Observed yield by airway features</h2>
+<div class="scroll"><table>
+<tr><th scope="col">Airway sign on CT</th><th scope="col">Airway ends at or in lesion</th><th scope="col">Passes through or by</th></tr>
+<tr><td>Within</td><td>44 of 59 (75%)</td><td>35 of 82 (43%)</td></tr>
+<tr><td>Adjacent</td><td>18 of 38 (47%)</td><td>27 of 64 (42%)</td></tr>
+<tr><td>Nearby or far</td><td>0 of 1</td><td>1 of 6 (17%)</td></tr>
+</table></div>
+<h2 style="margin-top:20px">Observed yield by sampling choice</h2>
+<div class="scroll"><table id="obs"></table></div>
+<p class="small mute" style="margin-top:10px">All 250 cases with a recorded airway sign, unadjusted. Tool choice often follows whether the lesion was found, so these gaps are not the effect of the tool.</p>
+<details><summary>Model detail and limitations</summary>
+<div class="scroll"><table id="coef"></table></div>
+<p class="small mute" id="coefnote" style="margin-top:8px"></p>
+<ul class="small">
+<li>Outcome: the "diagnostic" field as recorded. Pre-2026 records are still being completed, so refit once they are.</li>
+<li>Size enters as log2 of millimetres, so the size multiplier applies to each doubling.</li>
+<li>All three stages use a ridge penalty chosen by cross-validation, which pulls estimates towards no effect.</li>
+<li>Each stage is a separate model, so a factor's weight can differ between stages. The sampling model is fitted on all 250 cases, with unrecorded radial EBUS views as their own group.</li>
+<li>Forceps tissue area is a pathology measurement, so during the case it is only an estimate. "Taken, area not known" averages the three area groups in the proportions seen in the audit.</li>
+<li>A larger specimen may simply mean the lesion was reached. The area groups are not a sampling target.</li>
+<li>The sampling model reads high when forceps were not taken (predicted 29%, observed 21% in 38 cases), especially for washings alone (19% vs 6% in 17 cases).</li>
+<li>11 records show forceps as not taken but have a tissue area (6 also have a forceps result). They are counted as not taken, as recorded, and need checking.</li>
+<li>Forceps taken without a recorded area occurs only before 2026 (49 cases). ROSE use is mostly from 2026 (18 of 27 cases).</li>
+<li>The 95% range is approximate. It reflects uncertainty in the model's average for similar cases and says nothing certain about one patient.</li>
+<li>CT airway sign and airway course feed two features: within the lesion and ending there, and nearby or far on CT. Treating the two inputs fully separately, or crossing every combination, did worse in cross-validation. These features were chosen using the same data, so confirm them on the completed dataset.</li>
+<li>One case without a recorded airway sign is excluded.</li>
+<li>Cavity or cyst lesions are grouped with solid. Ground glass and mixed density are grouped together. All lobes other than the right lower lobe are grouped.</li>
+<li>The scope effect is adjusted for airway generation, and the two are linked because thinner scopes reach further. Choice of scope was not randomised.</li>
+<li>The radial EBUS model uses only cases with a recorded view. Selecting a view switches models, so part of the change comes from the different case group.</li>
+<li>Left out: washings (taken in 242 of 250 cases), cryobiopsy (never taken), pass numbers, fluoroscopy and operator (tied to case difficulty or year), ROSE findings (too few) and DLCO (often missing).</li>
+</ul></details>
+</section>
+</main>
+<script>
+const M = {"A": {"cols": ["size_log2", "subsolid", "both", "far", "rll", "gen", "ultra"], "intercept": -0.05573769953396838, "beta": [0.48803159951570546, -1.0621419244235057, 1.0317569328607812, -1.3110264080921883, -1.0313010633051332, -0.13294879537964427, 1.2793193849651494], "cov": [[0.03454838825307859, -0.007401316683823555, -0.02180088521532075, -0.02204612509264009, -0.014245889489921816, -0.020516029287845294, -0.0034722295188802364, -0.014333992794904294], [-0.007401316683823556, 0.03399647478419258, -0.0031887277872926943, -0.0019300417313914998, 0.002931035610846862, -0.0007920356270809574, 0.00613668290976585, 0.017777072102635735], [-0.021800885215320743, -0.0031887277872926956, 0.18080219263335087, 0.02237693005403879, 0.006297524167214333, 0.009405033984977964, -0.006570530499421839, -0.01653903994247517], [-0.022046125092640086, -0.0019300417313915018, 0.02237693005403879, 0.11717341865195416, 0.019993817624971322, -0.007944804347034866, -0.0025540609992069766, -0.015343932604455324], [-0.014245889489921811, 0.002931035610846864, 0.0062975241672143375, 0.01999381762497133, 0.5831896737129413, 0.0014716688068484147, 0.008281750340299383, -0.056288746196483046], [-0.020516029287845298, -0.0007920356270809609, 0.009405033984977969, -0.007944804347034864, 0.0014716688068484123, 0.12778298585655287, 0.002559418866428293, -0.014974871173715569], [-0.0034722295188802355, 0.00613668290976585, -0.006570530499421837, -0.0025540609992069758, 0.008281750340299383, 0.002559418866428294, 0.011949406335768357, -0.009802467591726597], [-0.014333992794904295, 0.017777072102635735, -0.01653903994247518, -0.015343932604455325, -0.056288746196483046, -0.014974871173715574, -0.009802467591726597, 0.17500187452728436]], "lam": 0.6, "n": 250, "events": 125, "cal": [{"n": 84, "pred": 0.26128507355226177, "obs": 0.23809523809523808}, {"n": 83, "pred": 0.5053686478792812, "obs": 0.5301204819277109}, {"n": 83, "pred": 0.7362223620263499, "obs": 0.7349397590361446}], "temporal": {"auc": 0.7692939244663383, "n": 50, "obs": 0.58, "pred": 0.5657346469602789}, "cv": {"auc": 0.7526590038314177, "brier": 0.19849188113605937}}, "B": {"cols": ["size_log2", "subsolid", "both", "far", "rll", "gen", "ultra", "ecc", "nv"], "intercept": 0.6870275674248468, "beta": [0.49343287576285255, -0.3866484398106078, 0.8727675318436016, -0.5952247122963247, -0.48349369706255135, -0.32683440467159997, 1.0534282072638803, -1.0705549967101713, -1.670915986454267], "cov": [[0.11241282938032783, -0.0008994902493315082, -0.028093906476019642, -0.06074142641276386, -0.016121103708594986, -0.01594843516725845, -0.011793572737711411, -0.030807860906011637, -0.06452449217315619, -0.0537494628840586], [-0.0008994902493315037, 0.09215894528866232, 0.004526315746928422, -0.015843414742866303, -0.004265320009950266, 0.02122438622315892, 0.010912785264961007, 0.022231871104062596, 0.015695935209220097, 0.010546671699513153], [-0.028093906476019653, 0.0045263157469284275, 0.2964069999188563, 0.036678476480426304, 0.00265449429819173, 0.0021527323047236127, -0.01712217575952042, -0.019357249445459166, -0.013750217085185552, 0.010040460963393233], [-0.06074142641276386, -0.015843414742866296, 0.03667847648042629, 0.1809489001278335, 0.030903907542333523, -0.02853823117972905, -0.006906166141391919, -0.004352918806252964, 0.02828581938302354, -0.007810554528899323], [-0.01612110370859499, -0.004265320009950265, 0.002654494298191726, 0.030903907542333523, 0.5591232192194945, -0.015546422788120625, 0.006045458137817332, -0.049745569313586695, 0.009310349865078017, -0.04800919893079], [-0.015948435167258433, 0.021224386223158916, 0.0021527323047236075, -0.028538231179729055, -0.01554642278812062, 0.2631185116361465, 0.0071541323005651115, -0.023135184903517236, -0.029530892736484553, -0.015245170963480895], [-0.011793572737711403, 0.010912785264961006, -0.017122175759520415, -0.006906166141391921, 0.006045458137817331, 0.007154132300565111, 0.02033371729201315, -0.013854997094742411, 0.008095807245445268, 0.010191174064071527], [-0.030807860906011668, 0.0222318711040626, -0.01935724944545916, -0.004352918806252968, -0.049745569313586695, -0.023135184903517233, -0.013854997094742411, 0.1964941504942006, -0.007348781075332683, -0.0014370840094354157], [-0.06452449217315616, 0.015695935209220104, -0.013750217085185567, 0.028285819383023526, 0.009310349865078026, -0.02953089273648456, 0.008095807245445279, -0.007348781075332709, 0.19891517863709865, 0.04818834672802644], [-0.053749462884058595, 0.010546671699513153, 0.010040460963393233, -0.0078105545288993305, -0.048009198930790004, -0.01524517096348089, 0.010191174064071532, -0.0014370840094354344, 0.048188346728026424, 0.27872514497549666]], "lam": 1, "n": 133, "events": 75, "cal": [{"n": 45, "pred": 0.25359008425632185, "obs": 0.17777777777777778}, {"n": 44, "pred": 0.5973018788220072, "obs": 0.6363636363636364}, {"n": 44, "pred": 0.8478900803051573, "obs": 0.8863636363636364}], "temporal": {"auc": 0.8195970695970696, "n": 47, "obs": 0.5531914893617021, "pred": 0.6025993378335944}, "cv": {"auc": 0.8049961685823755, "brier": 0.1774456027019248}}, "C": {"cols": ["size_log2", "subsolid", "both", "far", "rll", "gen", "ultra", "ecc", "nv", "vnr", "f_lt10", "f_10", "f_30", "f_unm", "brush", "needle", "rose"], "intercept": -0.33582364410567106, "beta": [0.35724941888154704, -0.9835228401070109, 0.7378794191572079, -0.5198261756542553, -0.7548373649296076, -0.15502800247643775, 0.6977738191264565, -0.8401212091324047, -0.9243408325384077, -0.5469202579338118, -0.10200188437552393, 0.7122511375130145, 1.0812320323255356, 0.4074614984287018, 0.33816745881004756, 0.483293702243665, 0.416218098913237], "cov": [[0.2755418465574155, 0.00034870109030687773, -0.01464970008941106, -0.03258776279531824, -0.029206642314133658, -0.01623859964075371, -0.005017908172143145, -0.03130283865755553, -0.04975938246828716, -0.09653138024223475, -0.08715912528915674, -0.058307339707728265, -0.06987996429470635, -0.058881335410124566, -0.03974839047732213, -0.141478261823197, -0.03213647914974763, -0.03615356645531318], [0.0003487010903068805, 0.037405279046847525, -0.00128122034810199, -0.004732768423328416, 0.0006837742625114354, 0.00032059187997579363, 0.006449959887594724, 0.012741847668037357, 0.008478375543592829, 0.00347845188314405, -0.010296206926919712, 0.0007326803489038365, -0.0015562660041731095, -0.004663772442277562, -0.0029234677490900985, -0.0013544774705596008, 0.00047054303826176764, -0.0027599978590304394], [-0.014649700089411044, -0.001281220348101986, 0.15629887525111436, 0.016424572222534194, 0.0037378777323927664, 0.007445855707394587, -0.006303358281367547, -0.01057645792618788, -0.009469641070098775, 0.004660867903553105, -0.005843326977583324, -0.002060142683712698, -0.011178093198415012, -0.018053654757027245, -0.007556693053107339, 0.006286491613579081, -0.000361778069574154, 0.01041145132978058], [-0.03258776279531829, -0.004732768423328418, 0.016424572222534198, 0.12291295837319341, 0.014318279427765208, -0.009302693510145219, -0.0016679935912982257, -0.007237831918600861, 0.0211219199496414, -0.008096160475555095, 0.024861678323332706, -0.0016410690488752398, -0.010923917657752552, 0.003770860540337518, 0.0026615688363430005, -0.004046739225337887, 0.003920752992383396, -0.014471292551152728], [-0.029206642314133675, 0.0006837742625114366, 0.0037378777323927694, 0.014318279427765208, 0.3956863190213982, 0.002202052047343452, 0.004674451890925214, -0.029892356396794943, 0.00610825235866893, -0.016000083335703127, 0.002080504273549991, 0.009862613959771543, 0.009676325502692885, 0.020762988976524458, 0.017822360609388462, 0.004764996096225016, 0.006835345731950526, 0.007352392180736862], [-0.016238599640753706, 0.0003205918799757986, 0.007445855707394586, -0.009302693510145222, 0.0022020520473434494, 0.1216028557612452, 0.0021569583069309833, -0.013980872472886994, -0.012988592966032823, -0.00679229673316996, -0.011658080577648777, -0.0012479070643691278, -0.009396197487560157, -0.0033124432197540596, -0.009178841551653449, 0.010492595671816122, 0.01049107282408279, -0.0014231698698798326], [-0.005017908172143138, 0.006449959887594724, -0.0063033582813675475, -0.0016679935912982241, 0.004674451890925215, 0.0021569583069309824, 0.012787915448624967, -0.007237403732377036, 0.002355723533623036, 0.002942952677934373, 0.004414990618697339, 0.0003831343541476472, -0.00087043569000669, -0.0010462346730517862, -0.0006500533384222624, -0.0019183351775036576, 0.003199551128946742, 0.0008947055298425292], [-0.03130283865755551, 0.012741847668037355, -0.01057645792618788, -0.0072378319186008665, -0.029892356396794946, -0.013980872472886995, -0.007237403732377036, 0.1697545342753258, -0.00513818188941416, -0.0010582999332223338, 0.025117208847268303, 0.013408288398182411, -0.00791617699877267, -0.015396562441048216, -0.002107162095009879, 0.005904207504134891, -0.0001801600213169618, -0.009612678983731708], [-0.04975938246828719, 0.008478375543592822, -0.009469641070098777, 0.021121919949641403, 0.0061082523586689355, -0.01298859296603282, 0.0023557235336230382, -0.005138181889414157, 0.18706988567812066, 0.03076009149183199, 0.04386367773509945, 0.011376267799504057, -0.0006937829075411105, 0.018082698157015957, 0.00851820187886442, -0.006158339843529268, -0.03506170186115811, -0.013155917822945604], [-0.09653138024223473, 0.0034784518831440497, 0.00466086790355311, -0.008096160475555107, -0.01600008333570312, -0.006792296733169954, 0.002942952677934375, -0.0010582999332223275, 0.030760091491831967, 0.26261039291380883, 0.042633535289813854, 0.02206697711745076, 0.04108429611943613, 0.029954117582544484, 0.022922287929114892, 0.030525037074152515, 0.006855822019831155, 0.02259961784190465], [-0.08715912528915674, -0.010296206926919715, -0.005843326977583313, 0.02486167832333271, 0.002080504273549995, -0.011658080577648774, 0.00441499061869734, 0.025117208847268313, 0.043863677735099416, 0.04263353528981386, 0.126039114597371, 0.011297424514804939, 0.008954423164027033, 0.014088764692670454, -0.03068219238746257, 0.004785189040640906, -0.004495694779403166, 0.025336652206140335], [-0.058307339707728306, 0.0007326803489038325, -0.0020601426837126976, -0.001641069048875236, 0.00986261395977155, -0.0012479070643691215, 0.00038313435414764365, 0.013408288398182405, 0.011376267799504052, 0.022066977117450752, 0.011297424514804918, 0.16623345548601595, 0.07185748284149071, 0.07719835494099865, 0.07513643808945249, -0.03975764337915099, 0.00798984659513531, -0.005090063286853734], [-0.06987996429470637, -0.0015562660041731115, -0.01117809319841501, -0.010923917657752554, 0.009676325502692892, -0.00939619748756015, -0.0008704356900066919, -0.007916176998772673, -0.0006937829075411118, 0.041084296119436134, 0.008954423164027026, 0.07185748284149071, 0.1613848383611598, 0.07689965547499215, 0.07070734949148151, -0.013696974644636793, 0.006061387415104758, -0.01537768245319247], [-0.058881335410124594, -0.004663772442277565, -0.018053654757027235, 0.003770860540337523, 0.02076298897652447, -0.0033124432197540496, -0.00104623467305179, -0.015396562441048218, 0.018082698157015947, 0.02995411758254449, 0.014088764692670445, 0.07719835494099862, 0.07689965547499214, 0.16968504488752983, 0.07662412900929277, -0.038264946282333796, 0.007009609174349838, -0.0050207184693053545], [-0.039748390477322176, -0.0029234677490900967, -0.00755669305310734, 0.002661568836343002, 0.017822360609388466, -0.009178841551653438, -0.0006500533384222646, -0.002107162095009883, 0.008518201878864427, 0.0229222879291149, -0.030682192387462573, 0.07513643808945249, 0.07070734949148151, 0.07662412900929279, 0.17390364226091387, -0.034725743441444995, 0.011110550572294129, -0.006445645475713566], [-0.14147826182319698, -0.0013544774705595913, 0.006286491613579086, -0.004046739225337928, 0.004764996096224999, 0.010492595671816122, -0.001918335177503647, 0.005904207504134919, -0.0061583398435292825, 0.030525037074152505, 0.00478518904064091, -0.039757643379151004, -0.01369697464463681, -0.03826494628233384, -0.034725743441445016, 0.1814117350963212, 0.02315217225800142, 0.019028024826071584], [-0.03213647914974761, 0.0004705430382617696, -0.00036177806957415453, 0.003920752992383395, 0.006835345731950525, 0.010491072824082789, 0.0031995511289467427, -0.00018016002131695396, -0.03506170186115811, 0.006855822019831155, -0.004495694779403164, 0.007989846595135313, 0.00606138741510476, 0.007009609174349838, 0.011110550572294134, 0.023152172258001404, 0.353569683408365, -0.09078829684497286], [-0.03615356645531313, -0.002759997859030436, 0.010411451329780585, -0.014471292551152736, 0.007352392180736859, -0.0014231698698798313, 0.0008947055298425304, -0.009612678983731705, -0.013155917822945607, 0.022599617841904635, 0.025336652206140318, -0.0050900632868537314, -0.015377682453192472, -0.00502071846930536, -0.006445645475713561, 0.019028024826071556, -0.09078829684497285, 0.24323840382698395]], "lam": 1.5, "n": 250, "events": 125, "cal": [{"n": 45, "pred": 0.23496742836427933, "obs": 0.13333333333333333}, {"n": 44, "pred": 0.5939099045407468, "obs": 0.6590909090909091}, {"n": 44, "pred": 0.851682944097093, "obs": 0.9090909090909091}], "temporal": {"auc": 0.8498168498168498, "n": 47, "obs": 0.5531914893617021, "pred": 0.6084626703335542}, "cv": {"auc": 0.8305249042145595, "brier": 0.1631409722936137}, "counts": {"f_lt10": [49, 18], "f_10": [56, 35], "f_30": [58, 42], "f_unm": [49, 22], "brush": [217, 114], "needle": [12, 9], "rose": [27, 21], "f_none": [38, 8]}}};
+/*CORE*/
+function predict(m, x){
+  const v=[1].concat(x);
+  let lp=m.intercept; x.forEach((a,i)=>lp+=m.beta[i]*a);
+  let q=0; for(let i=0;i<v.length;i++)for(let j=0;j<v.length;j++)q+=v[i]*m.cov[i][j]*v[j];
+  const se=Math.sqrt(q), L=z=>1/(1+Math.exp(-z));
+  return {p:L(lp),lo:L(lp-1.96*se),hi:L(lp+1.96*se)};
+}
+function core(s){
+  return [Math.log2(s.size)-Math.log2(25), +(s.density==='gg'||s.density==='mix'), +(s.sign==='within'&&s.term==='in'), +(s.sign==='far'), +(s.lobe==='RLL'), s.gen-4, +(s.ultra==='yes')];
+}
+function features(s){
+  const x=core(s);
+  if(s.view!=='unk') x.push(+(s.view==='ecc'), +(s.view==='nv'));
+  return x;
+}
+function featuresC(s,f){
+  return core(s).concat([+(s.view==='ecc'), +(s.view==='nv'), 0, +(f==='lt10'), +(f==='f10'), +(f==='f30'), 0, +s.brush, +s.needle, +(s.rose==='yes')]);
+}
+function predictC(m,s){
+  if(s.forc!=='unk') return predict(m,featuresC(s,s.forc));
+  const n=m.counts, w=[['lt10',n.f_lt10[0]],['f10',n.f_10[0]],['f30',n.f_30[0]]], T=w.reduce((a,v)=>a+v[1],0), r={p:0,lo:0,hi:0};
+  w.forEach(([f,c])=>{const q=predict(m,featuresC(s,f));for(const k in r)r[k]+=q[k]*c/T;}); return r;
+}
+/*ENDCORE*/
+const OPT={sign:[['within','Within'],['adj','Adjacent'],['far','Nearby or far']],
+ density:[['solid','Solid'],['cav','Cavity or cyst'],['gg','Ground glass'],['mix','Mixed density']],
+ term:[['pass','Passes through or by'],['in','Terminates at or in']],
+ lobe:[['RUL','Right upper'],['RML','Right middle'],['RLL','Right lower'],['LUL','Left upper / lingula'],['LLL','Left lower']],
+ ultra:[['no','4 mm or more'],['yes','3.0 mm ultrathin']],
+ view:[['unk','Not yet known'],['con','Concentric'],['ecc','Eccentric'],['nv','Not visualised']],
+ samp:[['no','Not yet'],['yes','Add details']],
+ forc:[['none','Not taken'],['lt10','Under 10'],['f10','10 to 29'],['f30','30 or more'],['unk','Taken, area not known']],
+ rose:[['no','Not used'],['yes','Used']]};
+const START={sign:'within',density:'solid',term:'pass',lobe:'RUL',ultra:'no',view:'unk',samp:'no',forc:'unk',rose:'no'};
+const $$=id=>document.getElementById(id);
+for(const k in OPT){const d=document.createElement('div');d.className='seg';
+ d.innerHTML=OPT[k].map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}" ${START[k]===v?'checked':''}><span>${t}</span></label>`).join('');
+ document.getElementById(k).appendChild(d);}
+$$('samp').querySelector('legend').style.position='absolute';$$('samp').querySelector('legend').style.clipPath='inset(50%)';
+const $=id=>document.getElementById(id), pct=v=>Math.round(v*100)+'%';
+const label=k=>OPT[k].find(o=>o[0]===document.querySelector(`input[name=${k}]:checked`).value)[1];
+function read(){const s={size:parseFloat($('size').value),gen:+$('gen').value,brush:$('brush').checked,needle:$('needle').checked};for(const k in OPT)s[k]=document.querySelector(`input[name=${k}]:checked`).value;return s;}
+const NAMES=['Before','With EBUS view','After sampling'], LONG=['Before the procedure','With the radial EBUS view','After sampling'];
+function render(){
+ const s=read(); $('genout').innerHTML='<b>'+s.gen+'</b>';
+ const seen=s.view!=='unk', samp=seen&&s.samp==='yes', stage=samp?2:seen?1:0;
+ $('locked').hidden=seen; $('sampling').hidden=!seen; $('detail').hidden=!samp;
+ $('rosenote').textContent=s.rose==='yes'?'ROSE findings are not in the estimate. In this audit, 19 of 19 cases with diagnostic material seen on site had a diagnostic result, against 2 of 7 with none seen.':'';
+ const m=[M.A,M.B,M.C][stage], ok=s.size>=3&&s.size<=100;
+ const res=[0,1,2].map(i=>!ok||i>stage?null:i===0?predict(M.A,features({...s,view:'unk'})):i===1?predict(M.B,features(s)):predictC(M.C,s));
+ $('stages').innerHTML=NAMES.map((n,i)=>`<div class="stage ${i===stage?'on':''}"><span>${n}</span><b>${res[i]?pct(res[i].p):'–'}</b></div>`).join('');
+ $('which').textContent=LONG[stage];
+ if(!ok){$('ci').textContent='Enter a lesion size from 3 to 100 mm.';$('band').style.width=0;$('dot').hidden=true;$('factors').innerHTML='';$('warn').innerHTML='';$('base').textContent='';return;}
+ const r=res[stage];
+ $('ci').textContent=`Approximate 95% range ${pct(r.lo)} to ${pct(r.hi)}`;
+ $('band').style.left=r.lo*100+'%';$('band').style.width=(r.hi-r.lo)*100+'%';$('dot').hidden=false;$('dot').style.left=r.p*100+'%';
+ $('base').textContent=`Observed yield in the ${m.n} cases behind this model: ${pct(m.events/m.n)} (${m.events} of ${m.n}).`;
+ const ref={size:25,sign:'within',density:'solid',term:'pass',lobe:'RUL',gen:4,ultra:'no',view:seen?'con':'unk',forc:'f10',brush:true,needle:false,rose:'no'};
+ const calc=o=>stage===2?predictC(M.C,o):predict(m,features(o)), rr=calc(ref);
+ $('refnote').textContent=`Reference case: 25 mm solid, airway within the lesion but passing through or by it, not right lower lobe, generation 4, scope 4 mm or more${seen?', concentric view':''}${samp?', forceps 10 to 29 mm², brush, no needle, no ROSE':''}. Its estimate is ${pct(rr.p)}.`;
+ const lo=p=>Math.log(p/(1-p));
+ const diff=keys=>{const o={...ref};keys.forEach(k=>o[k]=s[k]);return lo(calc(o).p)-lo(rr.p)};
+ const rows=[[`Size ${s.size} mm`,diff(['size'])],[label('density'),diff(['density'])],[`CT sign ${label('sign').toLowerCase()}, airway ${s.term==='in'?'ends there':'passes'}`,diff(['sign','term'])],['Lobe: '+label('lobe').toLowerCase(),diff(['lobe'])],[`Generation ${s.gen}`,diff(['gen'])],['Scope '+label('ultra'),diff(['ultra'])]];
+ if(seen)rows.push([label('view')+' view',diff(['view'])]);
+ if(samp)rows.push([s.forc==='none'?'Forceps not taken':s.forc==='unk'?'Forceps, area not known':`Forceps ${label('forc').toLowerCase()} mm²`,diff(['forc'])],[s.brush?'Brush used':'No brush',diff(['brush'])],[s.needle?'Needle used':'No needle',diff(['needle'])],[s.rose==='yes'?'ROSE used':'No ROSE',diff(['rose'])]);
+ $('factors').innerHTML=rows.map(([t,l])=>{const w=Math.min(Math.abs(l)/Math.log(10),1)*50,or=Math.exp(l);
+  return `<div class="factor" title="${t}: odds multiplied by ${or.toFixed(2)}"><span>${t}</span><span class="track"><span class="bar ${l>0?'up':'down'}" style="width:${Math.abs(l)<.005?0:w}%"></span></span><span class="val">×${or.toFixed(2)}</span></div>`}).join('');
+ const w=[];
+ if(s.size<11||s.size>70)w.push('Few audit cases had a lesion this size (95% were 11 to 70 mm).');
+ if(s.gen<2||s.gen>7)w.push('Few audit cases were at this airway generation.');
+ if(s.density==='gg'||s.density==='mix')w.push('Ground glass and mixed lesions rest on only 34 cases.');
+ if(s.view==='nv')w.push('"Not visualised" rests on only 20 cases.');
+ if(s.sign==='far')w.push('The nearby or far effect rests on only 7 cases (1 diagnostic), so it is very uncertain.');
+ if(seen&&s.sign==='adj')w.push('Only 22 adjacent cases had a recorded radial EBUS view.');
+ if(s.density==='cav')w.push('Cavities were few (17 cases) and are treated the same as solid lesions.');
+ if(samp&&s.needle)w.push('Needle aspiration rests on only 12 cases.');
+ if(samp&&s.rose==='yes')w.push('ROSE rests on only 27 cases.');
+ if(samp&&s.forc==='none'){if(!s.brush&&!s.needle)w.push('The estimate reads high for washings alone: 1 of 17 such cases was diagnostic (6%), where the model averaged 19%.');else w.push('The estimate reads high without forceps: 8 of 38 such cases were diagnostic (21%), where the model averaged 29%.');}
+ if(samp&&s.view==='nv'&&s.forc!=='none')w.push('Only 5 cases with a lesion not visualised had forceps recorded as taken.');
+ $('warn').innerHTML=w.length?`<div class="warn"><b>Less reliable:</b> ${w.join(' ')}</div>`:'';
+}
+$('slide').addEventListener('input',e=>{$('size').value=e.target.value;render()});
+$('size').addEventListener('input',e=>{$('slide').value=e.target.value;render()});
+$('f').addEventListener('input',e=>{if(e.target.id!=='size'&&e.target.id!=='slide')render()});
+$('f').addEventListener('change',e=>{if(e.target.type==='checkbox'||e.target.type==='radio')render()});
+const A=M.A,B=M.B,C=M.C,all=[A,B,C],f2=v=>v.toFixed(2);
+const tr=(c,h)=>'<tr>'+c.map(v=>h?`<th scope="col">${v}</th>`:`<td>${v}</td>`).join('')+'</tr>';
+$('perf').innerHTML=tr(['Measure',...NAMES],1)
+ +tr(['Cases fitted (diagnostic)',...all.map(m=>`${m.n} (${m.events})`)])
+ +tr([`Cross-validated AUC, same ${B.n} cases with a view`,...all.map(m=>f2(m.cv.auc))])
+ +tr(['Cross-validated Brier score, same cases',...all.map(m=>m.cv.brier.toFixed(3))])
+ +tr(['AUC on 2026 cases, fitted on earlier years',...all.map(m=>`${f2(m.temporal.auc)} (${m.temporal.n} cases)`)])
+ +tr(['2026 yield: predicted vs observed',...all.map(m=>`${pct(m.temporal.pred)} vs ${pct(m.temporal.obs)}`)]);
+$('cal').innerHTML=tr(['Predicted vs observed, by thirds of estimate',...NAMES],1)
+ +['Lowest','Middle','Highest'].map((t,i)=>tr([t,...all.map(m=>`${pct(m.cal[i].pred)} vs ${pct(m.cal[i].obs)} (n=${m.cal[i].n})`)])).join('');
+const c=C.counts, yl=([n,d])=>`${d} of ${n} (${pct(d/n)})`, other=([n,d])=>[C.n-n,C.events-d];
+$('obs').innerHTML=tr(['Choice','Diagnostic'],1)+[['Forceps not taken',c.f_none],['Forceps, under 10 mm²',c.f_lt10],['Forceps, 10 to 29 mm²',c.f_10],['Forceps, 30 mm² or more',c.f_30],['Forceps, area not recorded',c.f_unm],['Brush used',c.brush],['No brush',other(c.brush)],['Needle used',c.needle],['No needle',other(c.needle)],['ROSE used',c.rose],['ROSE not used or not recorded',other(c.rose)]].map(([t,v])=>tr([t,yl(v)])).join('');
+const names=['Lesion size, per doubling','Ground glass or mixed (vs solid or cavity)','Airway within lesion on CT and ending there','Airway nearby or far on CT','Right lower lobe','Each further airway generation','3.0 mm ultrathin scope','Eccentric view (vs concentric)','Not visualised (vs concentric)'];
+const extra=[['Forceps under 10 mm² (vs not taken)','f_lt10'],['Forceps 10 to 29 mm² (vs not taken)','f_10'],['Forceps 30 mm² or more (vs not taken)','f_30'],['Brush used','brush'],['Needle used','needle'],['ROSE used','rose']];
+function cell(m,i){if(i<0||i>=m.beta.length)return '–';const se=Math.sqrt(m.cov[i+1][i+1]),b=m.beta[i];return `${f2(Math.exp(b))} <span class="mute">[${f2(Math.exp(b-1.96*se))}–${f2(Math.exp(b+1.96*se))}]</span>`}
+$('coef').innerHTML=tr(['Odds ratio used [see note]',...NAMES],1)+names.map((n,i)=>tr([n,cell(A,i),cell(B,i),cell(C,i)])).join('')
+ +extra.map(([n,k])=>tr([n,'–','–',cell(C,C.cols.indexOf(k))])).join('');
+$('coef').insertAdjacentHTML('afterend','');
+$('coefnote').textContent='Odds ratios as used by the calculator, with approximate 95% intervals. All are penalised towards 1.';
+render();
+</script><script>
+/* Added for the combined app: receives size, density and lobe from the nodule tab. Calculations above are unchanged. */
+window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='nodule-sync')return;
+ if(d.size!=null){document.getElementById('size').value=d.size;document.getElementById('slide').value=Math.min(100,Math.max(5,d.size));}
+ if(d.density){var x=document.getElementById('density-'+d.density);if(x)x.checked=true;}
+ if(d.lobe){var y=document.getElementById('lobe-'+d.lobe);if(y)y.checked=true;}
+ render();});
+try{parent.postMessage({type:'bronch-ready'},'*')}catch(e){}
+</script>
+</body></html>

@@ -1,0 +1,672 @@
+[
+ {
+  "file": "full_00",
+  "model": "2b",
+  "inputs": {
+   "age": 64,
+   "female": 0,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 8,
+   "type": "solid",
+   "upper_lobe": 1,
+   "spiculated": 0,
+   "count": 3
+  },
+  "spreadsheet_probability": 0.0518668648060929,
+  "spreadsheet_pct_2dp": 5.19,
+  "paper_coeff_pct": 5.1863
+ },
+ {
+  "file": "full_01",
+  "model": "2b",
+  "inputs": {
+   "age": 45,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 8,
+   "type": "solid",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 1
+  },
+  "spreadsheet_probability": 0.0191865138411261,
+  "spreadsheet_pct_2dp": 1.92,
+  "paper_coeff_pct": 1.9175
+ },
+ {
+  "file": "full_02",
+  "model": "2b",
+  "inputs": {
+   "age": 65,
+   "female": 0,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 26,
+   "type": "solid",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 1
+  },
+  "spreadsheet_probability": 0.677397509456336,
+  "spreadsheet_pct_2dp": 67.74,
+  "paper_coeff_pct": 67.7364
+ },
+ {
+  "file": "full_03",
+  "model": "2b",
+  "inputs": {
+   "age": 75,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 9,
+   "type": "solid",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 1
+  },
+  "spreadsheet_probability": 0.0612400675297576,
+  "spreadsheet_pct_2dp": 6.12,
+  "paper_coeff_pct": 6.1258
+ },
+ {
+  "file": "full_04",
+  "model": "2b",
+  "inputs": {
+   "age": 62,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 4,
+   "type": "solid",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 4
+  },
+  "spreadsheet_probability": 0.00112463665369627,
+  "spreadsheet_pct_2dp": 0.11,
+  "paper_coeff_pct": 0.1125
+ },
+ {
+  "file": "full_05",
+  "model": "2b",
+  "inputs": {
+   "age": 70,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 12,
+   "type": "ps",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 2
+  },
+  "spreadsheet_probability": 0.550942470687053,
+  "spreadsheet_pct_2dp": 55.09,
+  "paper_coeff_pct": 55.097
+ },
+ {
+  "file": "full_06",
+  "model": "2b",
+  "inputs": {
+   "age": 58,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 1,
+   "size_mm": 7,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 6
+  },
+  "spreadsheet_probability": 0.00798107729118332,
+  "spreadsheet_pct_2dp": 0.8,
+  "paper_coeff_pct": 0.798
+ },
+ {
+  "file": "full_07",
+  "model": "2b",
+  "inputs": {
+   "age": 66,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 20,
+   "type": "solid",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 1
+  },
+  "spreadsheet_probability": 0.577368901283,
+  "spreadsheet_pct_2dp": 57.74,
+  "paper_coeff_pct": 57.7352
+ },
+ {
+  "file": "full_08",
+  "model": "2b",
+  "inputs": {
+   "age": 50,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 1,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 1
+  },
+  "spreadsheet_probability": 3.28841356852721e-07,
+  "spreadsheet_pct_2dp": 0.0,
+  "paper_coeff_pct": 0.0
+ },
+ {
+  "file": "full_09",
+  "model": "2b",
+  "inputs": {
+   "age": 80,
+   "female": 0,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 70,
+   "type": "ps",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 10
+  },
+  "spreadsheet_probability": 0.892015811894237,
+  "spreadsheet_pct_2dp": 89.2,
+  "paper_coeff_pct": 89.2062
+ },
+ {
+  "file": "full_10",
+  "model": "2b",
+  "inputs": {
+   "age": 55,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 15,
+   "type": "ggn",
+   "upper_lobe": 1,
+   "spiculated": 0,
+   "count": 0
+  },
+  "spreadsheet_probability": 0.117980073988698,
+  "spreadsheet_pct_2dp": 11.8,
+  "paper_coeff_pct": 11.7939
+ },
+ {
+  "file": "full_11",
+  "model": "2b",
+  "inputs": {
+   "age": 72,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 0,
+   "size_mm": 5.5,
+   "type": "solid",
+   "upper_lobe": 0,
+   "spiculated": 1,
+   "count": 20
+  },
+  "spreadsheet_probability": 0.00740913638410322,
+  "spreadsheet_pct_2dp": 0.74,
+  "paper_coeff_pct": 0.7413
+ },
+ {
+  "file": "full_12",
+  "model": "2b",
+  "inputs": {
+   "age": 60,
+   "female": 0,
+   "family_hx": 1,
+   "emphysema": 0,
+   "size_mm": 3,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "spiculated": 1,
+   "count": 10
+  },
+  "spreadsheet_probability": 0.000445048789097669,
+  "spreadsheet_pct_2dp": 0.04,
+  "paper_coeff_pct": 0.0445
+ },
+ {
+  "file": "full_13",
+  "model": "2b",
+  "inputs": {
+   "age": 51,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 8,
+   "type": "ps",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 2
+  },
+  "spreadsheet_probability": 0.0168122388321053,
+  "spreadsheet_pct_2dp": 1.68,
+  "paper_coeff_pct": 1.6806
+ },
+ {
+  "file": "full_14",
+  "model": "2b",
+  "inputs": {
+   "age": 67,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 5,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "spiculated": 1,
+   "count": 1
+  },
+  "spreadsheet_probability": 0.0140190841825895,
+  "spreadsheet_pct_2dp": 1.4,
+  "paper_coeff_pct": 1.402
+ },
+ {
+  "file": "full_15",
+  "model": "2b",
+  "inputs": {
+   "age": 57,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 1,
+   "size_mm": 8,
+   "type": "solid",
+   "upper_lobe": 0,
+   "spiculated": 1,
+   "count": 9
+  },
+  "spreadsheet_probability": 0.0222632508252164,
+  "spreadsheet_pct_2dp": 2.23,
+  "paper_coeff_pct": 2.2259
+ },
+ {
+  "file": "full_16",
+  "model": "2b",
+  "inputs": {
+   "age": 76,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 7,
+   "type": "solid",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 10
+  },
+  "spreadsheet_probability": 0.00813034389705088,
+  "spreadsheet_pct_2dp": 0.81,
+  "paper_coeff_pct": 0.8134
+ },
+ {
+  "file": "full_17",
+  "model": "2b",
+  "inputs": {
+   "age": 56,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 10,
+   "type": "ggn",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 5
+  },
+  "spreadsheet_probability": 0.194985274533569,
+  "spreadsheet_pct_2dp": 19.5,
+  "paper_coeff_pct": 19.4938
+ },
+ {
+  "file": "full_18",
+  "model": "2b",
+  "inputs": {
+   "age": 57,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 15,
+   "type": "ps",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 12
+  },
+  "spreadsheet_probability": 0.158979589640069,
+  "spreadsheet_pct_2dp": 15.9,
+  "paper_coeff_pct": 15.8959
+ },
+ {
+  "file": "full_19",
+  "model": "2b",
+  "inputs": {
+   "age": 64,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 12,
+   "type": "ps",
+   "upper_lobe": 0,
+   "spiculated": 1,
+   "count": 3
+  },
+  "spreadsheet_probability": 0.21424801449007,
+  "spreadsheet_pct_2dp": 21.42,
+  "paper_coeff_pct": 21.4247
+ },
+ {
+  "file": "full_20",
+  "model": "2b",
+  "inputs": {
+   "age": 79,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 0,
+   "size_mm": 18,
+   "type": "solid",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 12
+  },
+  "spreadsheet_probability": 0.467103017038192,
+  "spreadsheet_pct_2dp": 46.71,
+  "paper_coeff_pct": 46.7228
+ },
+ {
+  "file": "full_21",
+  "model": "2b",
+  "inputs": {
+   "age": 61,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 0,
+   "size_mm": 3,
+   "type": "ps",
+   "upper_lobe": 1,
+   "spiculated": 0,
+   "count": 1
+  },
+  "spreadsheet_probability": 0.00258454014266812,
+  "spreadsheet_pct_2dp": 0.26,
+  "paper_coeff_pct": 0.2584
+ },
+ {
+  "file": "full_22",
+  "model": "2b",
+  "inputs": {
+   "age": 73,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 25,
+   "type": "ps",
+   "upper_lobe": 1,
+   "spiculated": 0,
+   "count": 8
+  },
+  "spreadsheet_probability": 0.630236380819054,
+  "spreadsheet_pct_2dp": 63.02,
+  "paper_coeff_pct": 63.0308
+ },
+ {
+  "file": "full_23",
+  "model": "2b",
+  "inputs": {
+   "age": 61,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 1,
+   "size_mm": 2,
+   "type": "solid",
+   "upper_lobe": 1,
+   "spiculated": 0,
+   "count": 12
+  },
+  "spreadsheet_probability": 4.31482976026553e-05,
+  "spreadsheet_pct_2dp": 0.0,
+  "paper_coeff_pct": 0.0043
+ },
+ {
+  "file": "full_24",
+  "model": "2b",
+  "inputs": {
+   "age": 57,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 3,
+   "type": "solid",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 9
+  },
+  "spreadsheet_probability": 0.00237985625982964,
+  "spreadsheet_pct_2dp": 0.24,
+  "paper_coeff_pct": 0.2379
+ },
+ {
+  "file": "full_25",
+  "model": "2b",
+  "inputs": {
+   "age": 58,
+   "female": 0,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 25,
+   "type": "ps",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 4
+  },
+  "spreadsheet_probability": 0.646736274366921,
+  "spreadsheet_pct_2dp": 64.67,
+  "paper_coeff_pct": 64.6671
+ },
+ {
+  "file": "full_26",
+  "model": "2b",
+  "inputs": {
+   "age": 54,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 5,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 8
+  },
+  "spreadsheet_probability": 0.00139032571060937,
+  "spreadsheet_pct_2dp": 0.14,
+  "paper_coeff_pct": 0.139
+ },
+ {
+  "file": "full_27",
+  "model": "2b",
+  "inputs": {
+   "age": 76,
+   "female": 0,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 2,
+   "type": "solid",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 10
+  },
+  "spreadsheet_probability": 0.000227775959268789,
+  "spreadsheet_pct_2dp": 0.02,
+  "paper_coeff_pct": 0.0228
+ },
+ {
+  "file": "full_28",
+  "model": "2b",
+  "inputs": {
+   "age": 68,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 10,
+   "type": "ggn",
+   "upper_lobe": 1,
+   "spiculated": 1,
+   "count": 7
+  },
+  "spreadsheet_probability": 0.138218793337616,
+  "spreadsheet_pct_2dp": 13.82,
+  "paper_coeff_pct": 13.8234
+ },
+ {
+  "file": "full_29",
+  "model": "2b",
+  "inputs": {
+   "age": 62,
+   "female": 0,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 2,
+   "type": "solid",
+   "upper_lobe": 0,
+   "spiculated": 0,
+   "count": 8
+  },
+  "spreadsheet_probability": 4.29890281149976e-05,
+  "spreadsheet_pct_2dp": 0.0,
+  "paper_coeff_pct": 0.0043
+ },
+ {
+  "file": "pars_00",
+  "model": "1b",
+  "inputs": {
+   "female": 0,
+   "size_mm": 10,
+   "upper_lobe": 1,
+   "spiculated": 0
+  },
+  "spreadsheet_probability": 0.0580882290941014,
+  "spreadsheet_pct_2dp": 5.81,
+  "paper_coeff_pct": 5.8084
+ },
+ {
+  "file": "pars_01",
+  "model": "1b",
+  "inputs": {
+   "female": 1,
+   "size_mm": 8,
+   "upper_lobe": 0,
+   "spiculated": 0
+  },
+  "spreadsheet_probability": 0.0324286807823732,
+  "spreadsheet_pct_2dp": 3.24,
+  "paper_coeff_pct": 3.2428
+ },
+ {
+  "file": "pars_02",
+  "model": "1b",
+  "inputs": {
+   "female": 0,
+   "size_mm": 26,
+   "upper_lobe": 1,
+   "spiculated": 1
+  },
+  "spreadsheet_probability": 0.563248838122104,
+  "spreadsheet_pct_2dp": 56.32,
+  "paper_coeff_pct": 56.3238
+ },
+ {
+  "file": "pars_03",
+  "model": "1b",
+  "inputs": {
+   "female": 1,
+   "size_mm": 4,
+   "upper_lobe": 0,
+   "spiculated": 0
+  },
+  "spreadsheet_probability": 0.00255359002627783,
+  "spreadsheet_pct_2dp": 0.26,
+  "paper_coeff_pct": 0.2554
+ },
+ {
+  "file": "pars_04",
+  "model": "1b",
+  "inputs": {
+   "female": 1,
+   "size_mm": 30,
+   "upper_lobe": 1,
+   "spiculated": 1
+  },
+  "spreadsheet_probability": 0.757466724161194,
+  "spreadsheet_pct_2dp": 75.75,
+  "paper_coeff_pct": 75.7467
+ },
+ {
+  "file": "pars_05",
+  "model": "1b",
+  "inputs": {
+   "female": 0,
+   "size_mm": 6,
+   "upper_lobe": 0,
+   "spiculated": 1
+  },
+  "spreadsheet_probability": 0.0167557925514958,
+  "spreadsheet_pct_2dp": 1.68,
+  "paper_coeff_pct": 1.6756
+ },
+ {
+  "file": "pars_06",
+  "model": "1b",
+  "inputs": {
+   "female": 1,
+   "size_mm": 12,
+   "upper_lobe": 1,
+   "spiculated": 0
+  },
+  "spreadsheet_probability": 0.160379821440505,
+  "spreadsheet_pct_2dp": 16.04,
+  "paper_coeff_pct": 16.0375
+ },
+ {
+  "file": "pars_07",
+  "model": "1b",
+  "inputs": {
+   "female": 0,
+   "size_mm": 2,
+   "upper_lobe": 0,
+   "spiculated": 0
+  },
+  "spreadsheet_probability": 3.52982514487633e-05,
+  "spreadsheet_pct_2dp": 0.0,
+  "paper_coeff_pct": 0.0035
+ },
+ {
+  "file": "pars_08",
+  "model": "1b",
+  "inputs": {
+   "female": 1,
+   "size_mm": 15,
+   "upper_lobe": 0,
+   "spiculated": 1
+  },
+  "spreadsheet_probability": 0.312118476305614,
+  "spreadsheet_pct_2dp": 31.21,
+  "paper_coeff_pct": 31.2124
+ },
+ {
+  "file": "pars_09",
+  "model": "1b",
+  "inputs": {
+   "female": 0,
+   "size_mm": 5.5,
+   "upper_lobe": 1,
+   "spiculated": 0
+  },
+  "spreadsheet_probability": 0.0088288597518535,
+  "spreadsheet_pct_2dp": 0.88,
+  "paper_coeff_pct": 0.8828
+ }
+]

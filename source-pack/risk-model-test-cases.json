@@ -1,0 +1,586 @@
+[
+ {
+  "id": "MAYO-PUB-1",
+  "model": "Mayo (Swensen 1997)",
+  "tier": "published",
+  "source": "Schultz 2008 Thorax (PMC2882437) worked example",
+  "inputs": {
+   "age": 54,
+   "smoker": 1,
+   "extrathoracic_cancer_gt5y": 0,
+   "diameter_mm": 16,
+   "spiculated": 0,
+   "upper_lobe": 1
+  },
+  "expected_published": "25%",
+  "reference_value": 24.9384,
+  "status": "MATCH"
+ },
+ {
+  "id": "VA-PUB-1",
+  "model": "VA (Gould 2007)",
+  "tier": "published",
+  "source": "Schultz 2008 Thorax (PMC2882437) worked example",
+  "inputs": {
+   "age": 54,
+   "smoker": 1,
+   "diameter_mm": 16,
+   "years_quit": 10
+  },
+  "expected_published": "29%",
+  "reference_value": 28.6713,
+  "status": "MATCH"
+ },
+ {
+  "id": "BROCK-PUB-1",
+  "model": "Brock 2b (full, with spiculation)",
+  "tier": "published",
+  "source": "Radiology Assistant BTS guideline page",
+  "inputs": {
+   "age": 45,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 8,
+   "type": "solid",
+   "upper_lobe": 0,
+   "count": 1,
+   "spiculated": 0
+  },
+  "expected_published": "1.9%",
+  "reference_value": 1.9187,
+  "status": "MATCH (count assumed 1; not stated)"
+ },
+ {
+  "id": "BROCK-PUB-2",
+  "model": "Brock 2b",
+  "tier": "published",
+  "source": "Radiology Assistant BTS guideline page",
+  "inputs": {
+   "age": 65,
+   "female": 0,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 26,
+   "type": "solid",
+   "upper_lobe": 1,
+   "count": 1,
+   "spiculated": 1
+  },
+  "expected_published": "67.7%",
+  "reference_value": 67.7398,
+  "status": "MATCH (count assumed 1; not stated)"
+ },
+ {
+  "id": "BROCK-PUB-3",
+  "model": "Brock 2b",
+  "tier": "published",
+  "source": "Radiology Assistant BTS guideline page",
+  "inputs": {
+   "age": 75,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 9,
+   "type": "solid",
+   "upper_lobe": 0,
+   "count": 1,
+   "spiculated": 0
+  },
+  "expected_published": "6.3%",
+  "reference_value": 6.124,
+  "status": "NOT REPRODUCED: official Brock spreadsheet also gives 6.12% at 9 mm (6.31% at 9.1 mm). Likely the source used an unrounded size. Do not use as a pass/fail test."
+ },
+ {
+  "id": "HERDER-PUB-1",
+  "model": "Herder 2005",
+  "tier": "published",
+  "source": "Radiology Assistant BTS guideline page",
+  "inputs": {
+   "age": 65,
+   "smoker": 0,
+   "extrathoracic_cancer": 0,
+   "diameter_mm": 26,
+   "spiculated": 1,
+   "upper_lobe": 1,
+   "pet": "none"
+  },
+  "expected_published": "10.4%",
+  "reference_value": 10.4119,
+  "status": "MATCH only if smoker=0 (not stated) and Mayo probability entered as a FRACTION 0-1. Smoker=1 gives 16.2%."
+ },
+ {
+  "id": "BROCK-1a-4mm-solid",
+  "model": "Brock 1a",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 62,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 4,
+   "type": "solid",
+   "upper_lobe": 0,
+   "count": 4,
+   "spiculated": 0
+  },
+  "reference_value": 0.1368,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-1a-12mm-ps",
+  "model": "Brock 1a",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 70,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 12,
+   "type": "ps",
+   "upper_lobe": 1,
+   "count": 2,
+   "spiculated": 1
+  },
+  "reference_value": 18.9805,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-1a-7mm-ggn",
+  "model": "Brock 1a",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 58,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 1,
+   "size_mm": 7,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "count": 6,
+   "spiculated": 0
+  },
+  "reference_value": 1.2986,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-1a-20mm-solid",
+  "model": "Brock 1a",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 66,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 20,
+   "type": "solid",
+   "upper_lobe": 1,
+   "count": 1,
+   "spiculated": 1
+  },
+  "reference_value": 43.9012,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-1b-4mm-solid",
+  "model": "Brock 1b",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 62,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 4,
+   "type": "solid",
+   "upper_lobe": 0,
+   "count": 4,
+   "spiculated": 0
+  },
+  "reference_value": 0.1339,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-1b-12mm-ps",
+  "model": "Brock 1b",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 70,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 12,
+   "type": "ps",
+   "upper_lobe": 1,
+   "count": 2,
+   "spiculated": 1
+  },
+  "reference_value": 32.6393,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-1b-7mm-ggn",
+  "model": "Brock 1b",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 58,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 1,
+   "size_mm": 7,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "count": 6,
+   "spiculated": 0
+  },
+  "reference_value": 1.1305,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-1b-20mm-solid",
+  "model": "Brock 1b",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 66,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 20,
+   "type": "solid",
+   "upper_lobe": 1,
+   "count": 1,
+   "spiculated": 1
+  },
+  "reference_value": 60.3055,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-2a-4mm-solid",
+  "model": "Brock 2a",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 62,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 4,
+   "type": "solid",
+   "upper_lobe": 0,
+   "count": 4,
+   "spiculated": 0
+  },
+  "reference_value": 0.1105,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-2a-12mm-ps",
+  "model": "Brock 2a",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 70,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 12,
+   "type": "ps",
+   "upper_lobe": 1,
+   "count": 2,
+   "spiculated": 1
+  },
+  "reference_value": 41.6055,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-2a-7mm-ggn",
+  "model": "Brock 2a",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 58,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 1,
+   "size_mm": 7,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "count": 6,
+   "spiculated": 0
+  },
+  "reference_value": 0.7671,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-2a-20mm-solid",
+  "model": "Brock 2a",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 66,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 20,
+   "type": "solid",
+   "upper_lobe": 1,
+   "count": 1,
+   "spiculated": 1
+  },
+  "reference_value": 44.8298,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-2b-4mm-solid",
+  "model": "Brock 2b",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 62,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 4,
+   "type": "solid",
+   "upper_lobe": 0,
+   "count": 4,
+   "spiculated": 0
+  },
+  "reference_value": 0.1125,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-2b-12mm-ps",
+  "model": "Brock 2b",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 70,
+   "female": 1,
+   "family_hx": 1,
+   "emphysema": 1,
+   "size_mm": 12,
+   "type": "ps",
+   "upper_lobe": 1,
+   "count": 2,
+   "spiculated": 1
+  },
+  "reference_value": 55.0942,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-2b-7mm-ggn",
+  "model": "Brock 2b",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 58,
+   "female": 0,
+   "family_hx": 0,
+   "emphysema": 1,
+   "size_mm": 7,
+   "type": "ggn",
+   "upper_lobe": 0,
+   "count": 6,
+   "spiculated": 0
+  },
+  "reference_value": 0.7981,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "BROCK-2b-20mm-solid",
+  "model": "Brock 2b",
+  "tier": "self-computed",
+  "source": "McWilliams 2013 Table 2 coefficients, reference_models.py",
+  "inputs": {
+   "age": 66,
+   "female": 1,
+   "family_hx": 0,
+   "emphysema": 0,
+   "size_mm": 20,
+   "type": "solid",
+   "upper_lobe": 1,
+   "count": 1,
+   "spiculated": 1
+  },
+  "reference_value": 57.7369,
+  "status": "2b and 1b superseded by brock-spreadsheet-reference-outputs.json; 1a and 2a have no official spreadsheet"
+ },
+ {
+  "id": "MAYO-SC-20",
+  "model": "Mayo",
+  "tier": "self-computed",
+  "source": "Swensen 1997 eq (via Schultz 2008 box)",
+  "inputs": {
+   "age": 70,
+   "smoker": 1,
+   "extrathoracic_cancer_gt5y": 1,
+   "diameter_mm": 20,
+   "spiculated": 1,
+   "upper_lobe": 1
+  },
+  "reference_value": 91.7798,
+  "status": "Needs external check"
+ },
+ {
+  "id": "HERDER-SC-20-none",
+  "model": "Herder",
+  "tier": "self-computed",
+  "source": "Herder 2005 eq, Mayo as fraction",
+  "inputs": {
+   "mayo_probability": 0.917798,
+   "pet": "none"
+  },
+  "reference_value": 20.564,
+  "status": "Needs check vs BTS calculator"
+ },
+ {
+  "id": "HERDER-SC-20-faint",
+  "model": "Herder",
+  "tier": "self-computed",
+  "source": "Herder 2005 eq, Mayo as fraction",
+  "inputs": {
+   "mayo_probability": 0.917798,
+   "pet": "faint"
+  },
+  "reference_value": 72.5238,
+  "status": "Needs check vs BTS calculator"
+ },
+ {
+  "id": "HERDER-SC-20-moderate",
+  "model": "Herder",
+  "tier": "self-computed",
+  "source": "Herder 2005 eq, Mayo as fraction",
+  "inputs": {
+   "mayo_probability": 0.917798,
+   "pet": "moderate"
+  },
+  "reference_value": 96.3229,
+  "status": "Needs check vs BTS calculator"
+ },
+ {
+  "id": "HERDER-SC-20-intense",
+  "model": "Herder",
+  "tier": "self-computed",
+  "source": "Herder 2005 eq, Mayo as fraction",
+  "inputs": {
+   "mayo_probability": 0.917798,
+   "pet": "intense"
+  },
+  "reference_value": 96.8311,
+  "status": "Needs check vs BTS calculator"
+ },
+ {
+  "id": "MAYO-SC-8",
+  "model": "Mayo",
+  "tier": "self-computed",
+  "source": "Swensen 1997 eq (via Schultz 2008 box)",
+  "inputs": {
+   "age": 45,
+   "smoker": 0,
+   "extrathoracic_cancer_gt5y": 0,
+   "diameter_mm": 8,
+   "spiculated": 0,
+   "upper_lobe": 0
+  },
+  "reference_value": 1.7149,
+  "status": "Needs external check"
+ },
+ {
+  "id": "HERDER-SC-8-none",
+  "model": "Herder",
+  "tier": "self-computed",
+  "source": "Herder 2005 eq, Mayo as fraction",
+  "inputs": {
+   "mayo_probability": 0.017149,
+   "pet": "none"
+  },
+  "reference_value": 0.9233,
+  "status": "Needs check vs BTS calculator"
+ },
+ {
+  "id": "HERDER-SC-8-faint",
+  "model": "Herder",
+  "tier": "self-computed",
+  "source": "Herder 2005 eq, Mayo as fraction",
+  "inputs": {
+   "mayo_probability": 0.017149,
+   "pet": "faint"
+  },
+  "reference_value": 8.6772,
+  "status": "Needs check vs BTS calculator"
+ },
+ {
+  "id": "HERDER-SC-8-moderate",
+  "model": "Herder",
+  "tier": "self-computed",
+  "source": "Herder 2005 eq, Mayo as fraction",
+  "inputs": {
+   "mayo_probability": 0.017149,
+   "pet": "moderate"
+  },
+  "reference_value": 48.5329,
+  "status": "Needs check vs BTS calculator"
+ },
+ {
+  "id": "HERDER-SC-8-intense",
+  "model": "Herder",
+  "tier": "self-computed",
+  "source": "Herder 2005 eq, Mayo as fraction",
+  "inputs": {
+   "mayo_probability": 0.017149,
+   "pet": "intense"
+  },
+  "reference_value": 52.3807,
+  "status": "Needs check vs BTS calculator"
+ },
+ {
+  "id": "VA-SC-70-20",
+  "model": "VA",
+  "tier": "self-computed",
+  "source": "Gould 2007 eq (via Schultz 2008 box)",
+  "inputs": {
+   "age": 70,
+   "smoker": 1,
+   "diameter_mm": 20,
+   "years_quit": 0
+  },
+  "reference_value": 79.413,
+  "status": "Needs external check"
+ },
+ {
+  "id": "VA-SC-60-10",
+  "model": "VA",
+  "tier": "self-computed",
+  "source": "Gould 2007 eq (via Schultz 2008 box)",
+  "inputs": {
+   "age": 60,
+   "smoker": 0,
+   "diameter_mm": 10,
+   "years_quit": 0
+  },
+  "reference_value": 6.8498,
+  "status": "Needs external check"
+ },
+ {
+  "id": "VA-SC-65-15",
+  "model": "VA",
+  "tier": "self-computed",
+  "source": "Gould 2007 eq (via Schultz 2008 box)",
+  "inputs": {
+   "age": 65,
+   "smoker": 1,
+   "diameter_mm": 15,
+   "years_quit": 25
+  },
+  "reference_value": 26.5612,
+  "status": "Needs external check"
+ }
+]
