@@ -51,7 +51,7 @@ th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left
 details{margin-top:16px}summary{cursor:pointer;font-weight:600}
 details[open] summary{margin-bottom:12px}
 @media (min-width:721px) and (min-height:760px){.results{position:sticky;top:12px}}
-@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.results{order:-1;display:contents}.resultcard{order:-2;position:sticky;top:0;z-index:2;padding:12px 16px}.factors{order:2}.scale,.ticks{display:none}.stage b{font-size:24px}.stage{padding:5px 7px}.stage.on{padding:4px 6px}.stage span{font-size:11px}.resultcard .base{display:none}}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.results{order:-1;display:contents}.resultcard{order:-2;position:sticky;top:0;z-index:2;padding:12px 16px}.factors{order:2}.scale,.ticks{display:none}.stage b{font-size:24px}.stage{padding:5px 7px}.stage.on{padding:4px 6px}.stage span{font-size:11px}.resultcard .base{display:none}.audit26{order:3}}
 </style></head><body><main>
 <h1>Bronchoscopy yield calculator</h1>
 <p class="mute">Estimated likelihood of a diagnostic peripheral bronchoscopy, at three points in the case, from logistic models of this service's audit data. Exploratory and not externally validated, so do not use it on its own to decide whether to proceed.</p>
@@ -92,6 +92,15 @@ details[open] summary{margin-bottom:12px}
  <section class="card factors"><h2>What moves this estimate</h2>
   <p class="small mute" id="refnote"></p><div id="factors"></div>
   <p class="small mute" style="margin-top:10px">Odds multiplier for each choice against the reference case. Bars to the right raise the odds, bars to the left lower them. These are associations: changing the scope or a tool here does not show what changing it in a patient would do.</p>
+ </section>
+ <section class="card audit26"><h2>Audit yield, 2026 cases</h2>
+  <div class="scroll"><table>
+<tr><th scope="col">Measure</th><th scope="col">Cases</th><th scope="col">Rate (95% range)</th></tr>
+<tr><td>Strict diagnostic yield</td><td>28 of 49</td><td>57% (43 to 70%)</td></tr>
+<tr><td>Intermediate diagnostic yield</td><td>31 of 49</td><td>63% (49 to 75%)</td></tr>
+<tr><td>Sensitivity for malignancy</td><td>24 of 34</td><td>71% (54 to 83%)</td></tr>
+</table></div>
+  <p class="small mute" style="margin-top:10px">Observed rates for all 2026 procedures, not an estimate for this patient. Only 2026 records use the strict and intermediate criteria so far. Sensitivity is bronchoscopy diagnosing malignancy among the 34 cases with a final malignant diagnosis. The estimate above predicts the audit's "diagnostic" outcome, which matched strict yield in every 2026 case. 95% ranges are Wilson intervals.</p>
  </section>
 </div></div>
 
